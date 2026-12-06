@@ -1,21 +1,412 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>HealthAdvisor AI - Expert System</title>
-    <meta name="description" content="A symptom-based health advisory expert system featuring forward-chaining rule inference, structured clinical knowledge base, explainability engine, and natural language triage." />
-    <meta property="og:title" content="HealthAdvisor AI - Expert System" />
-    <meta property="og:description" content="A symptom-based health advisory expert system featuring forward-chaining rule inference, structured clinical knowledge base, explainability engine, and natural language triage." />
-    <meta property="og:type" content="website" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-  </head>
-  <body class="bg-black text-slate-100 font-sans antialiased selection:bg-emerald-500 selection:text-black dark">
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
-</html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Symptom-Based Health Advisory Expert System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#consultation-stream">Skip to consultation stream</a>
 
+  <div class="app-shell">
+    <!-- Pure-CSS mobile navigation drawer toggle -->
+    <input type="checkbox" id="sidebar-toggle" class="sidebar-toggle" aria-label="Toggle navigation sidebar">
+
+    <!-- Left Navigation Rail -->
+    <aside class="rail" aria-label="Consultation navigation">
+      <div class="rail-header">
+        <a href="#top" class="brand">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3v18M3 12h18"/>
+              <circle cx="12" cy="12" r="9"/>
+            </svg>
+          </span>
+          <span class="brand-text">
+            <span class="brand-name">MediRule</span>
+            <span class="brand-sub">Advisory Expert System</span>
+          </span>
+        </a>
+        <label for="sidebar-toggle" class="rail-close-btn" aria-label="Close navigation">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6 6 18M6 6l12 12"/>
+          </svg>
+        </label>
+      </div>
+
+      <div class="rail-action">
+        <a href="#symptom-composer" class="btn-new-consult">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 5v14M5 12h14"/>
+          </svg>
+          <span>New Symptom Check</span>
+        </a>
+      </div>
+
+      <nav class="rail-nav" aria-label="Sample teaching cases and symptom domains">
+        <div class="nav-group">
+          <h2 class="nav-heading">Teaching Cases</h2>
+          <ul class="nav-list">
+            <li>
+              <a href="#case-respiratory" class="nav-item is-active" aria-current="page">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+                </svg>
+                <span class="nav-item-label">Fever, Dry Cough &amp; Fatigue</span>
+                <span class="nav-badge nav-badge--caution">Review</span>
+              </a>
+            </li>
+            <li>
+              <a href="#case-redflag" class="nav-item">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/>
+                  <path d="M12 9v4M12 17h.01"/>
+                </svg>
+                <span class="nav-item-label">Chest Tightness &amp; Dyspnea</span>
+                <span class="nav-badge nav-badge--urgent">Urgent</span>
+              </a>
+            </li>
+            <li>
+              <a href="#case-selfcare" class="nav-item">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"/>
+                  <path d="m9 12 2 2 4-4"/>
+                </svg>
+                <span class="nav-item-label">Mild Tension Headache</span>
+                <span class="nav-badge nav-badge--routine">Routine</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="nav-group">
+          <h2 class="nav-heading">Symptom Domains</h2>
+          <ul class="domain-chips">
+            <li><a href="#symptom-composer" class="domain-chip">Respiratory</a></li>
+            <li><a href="#symptom-composer" class="domain-chip">Cardiovascular</a></li>
+            <li><a href="#symptom-composer" class="domain-chip">Neurological</a></li>
+            <li><a href="#symptom-composer" class="domain-chip">Gastrointestinal</a></li>
+            <li><a href="#symptom-composer" class="domain-chip">Dermatological</a></li>
+            <li><a href="#symptom-composer" class="domain-chip">Musculoskeletal</a></li>
+          </ul>
+        </div>
+      </nav>
+
+      <div class="rail-footer">
+        <div class="engine-meta">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span>Rule Engine: Forward Chaining</span>
+        </div>
+        <p class="rail-note">Educational demonstration workspace. Static prototype ready for API integration.</p>
+      </div>
+    </aside>
+
+    <label for="sidebar-toggle" class="sidebar-backdrop" aria-hidden="true"></label>
+
+    <!-- Main Consultation Workspace -->
+    <div class="workspace" id="top">
+      <header class="workspace-header">
+        <div class="header-left">
+          <label for="sidebar-toggle" class="mobile-menu-btn" aria-label="Open navigation sidebar">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="3" y1="6" x2="21" y2="6"/>
+              <line x1="3" y1="12" x2="21" y2="12"/>
+              <line x1="3" y1="18" x2="21" y2="18"/>
+            </svg>
+          </label>
+          <div class="header-title-group">
+            <h1 class="workspace-title">Symptom-Based Health Advisory</h1>
+            <p class="workspace-subtitle">Symptom-Based Health Advisory Expert System</p>
+          </div>
+        </div>
+        <div class="header-right">
+          <span class="disclaimer-pill">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"/>
+              <path d="M12 16v-4M12 8h.01"/>
+            </svg>
+            <span>Educational Advisory Only · Not a Diagnosis</span>
+          </span>
+        </div>
+      </header>
+
+      <!-- Scrollable Chat & Advisory Stream -->
+      <main id="consultation-stream" class="stream" aria-live="polite">
+        <div class="stream-inner">
+
+          <!-- System Intake Context Banner -->
+          <div class="intake-summary" id="case-respiratory">
+            <div class="intake-summary-row">
+              <span class="intake-label">Session Parameters</span>
+              <span class="intake-meta mono">Duration: 3 days · Severity: Moderate · Age Group: Adult (26)</span>
+            </div>
+            <div class="intake-tags" aria-label="Reported symptoms">
+              <span class="symptom-tag">Fever (38.4 °C)</span>
+              <span class="symptom-tag">Dry Cough</span>
+              <span class="symptom-tag">Fatigue</span>
+              <span class="symptom-tag">Mild Sore Throat</span>
+            </div>
+          </div>
+
+          <!-- User Message Bubble -->
+          <article class="msg msg--user" aria-label="Reported symptoms from user">
+            <div class="msg-avatar msg-avatar--user" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/>
+                <circle cx="12" cy="7" r="4"/>
+              </svg>
+            </div>
+            <div class="msg-body">
+              <div class="msg-meta">
+                <span class="msg-author">Patient / Student Input</span>
+                <span class="msg-time mono">16:42</span>
+              </div>
+              <div class="msg-bubble msg-bubble--user">
+                <p>I have had a moderate fever around 38.4 °C for the past 3 days, along with a persistent dry cough, body fatigue, and a mild sore throat. No shortness of breath or chest pain.</p>
+              </div>
+            </div>
+          </article>
+
+          <!-- Expert System Advisory Response -->
+          <article class="msg msg--expert" aria-label="Expert system advisory response">
+            <div class="msg-avatar msg-avatar--expert" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4.8 2.3A.3.3 0 1 0 5 2H4a2 2 0 0 0-2 2v5a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6V4a2 2 0 0 0-2-2h-1a.2.2 0 1 0 .3.3"/>
+                <path d="M8 15v1a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6v-4"/>
+                <circle cx="20" cy="10" r="2"/>
+              </svg>
+            </div>
+            <div class="msg-body">
+              <div class="msg-meta">
+                <span class="msg-author">MediRule Expert System</span>
+                <span class="msg-time mono">Rule Engine v1.0 · 4 rules evaluated</span>
+              </div>
+
+              <div class="advisory-panel">
+                <!-- Triage Header -->
+                <div class="triage-banner triage-banner--caution">
+                  <div class="triage-status">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <circle cx="12" cy="12" r="10"/>
+                      <path d="M12 8v4M12 16h.01"/>
+                    </svg>
+                    <span>Triage Level: Clinical Review Recommended (Within 24–48h)</span>
+                  </div>
+                  <span class="confidence-pill mono">Match Score: 0.84</span>
+                </div>
+
+                <!-- Primary Advisory Summary -->
+                <div class="advisory-section">
+                  <h2 class="advisory-heading">Advisory Assessment</h2>
+                  <p class="advisory-text">
+                    The combination of multi-day fever (≥ 38 °C), non-productive cough, and systemic fatigue without dyspnea aligns most closely with an <strong>acute viral upper respiratory tract infection</strong> or <strong>influenza-like illness</strong>. Because fever has persisted for 72 hours, a routine outpatient or telehealth evaluation is advised if symptoms do not begin trending downward.
+                  </p>
+                </div>
+
+                <!-- Ranked Rule-Matched Possibilities -->
+                <div class="advisory-section">
+                  <h2 class="advisory-heading">Rule-Matched Considerations</h2>
+                  <div class="consideration-list">
+                    <div class="consideration-item">
+                      <div class="consideration-top">
+                        <span class="consideration-name">Viral Upper Respiratory Infection (URI)</span>
+                        <span class="consideration-score mono">Weight 0.84</span>
+                      </div>
+                      <p class="consideration-note">Supported by fever, dry cough, fatigue, and mild pharyngitis over 3 days.</p>
+                    </div>
+                    <div class="consideration-item">
+                      <div class="consideration-top">
+                        <span class="consideration-name">Seasonal Influenza-Like Illness</span>
+                        <span class="consideration-score mono">Weight 0.76</span>
+                      </div>
+                      <p class="consideration-note">Supported by systemic fatigue + pyrexia; absence of severe myalgia lowers priority.</p>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Self-Care & What to Avoid -->
+                <div class="advisory-columns">
+                  <div class="advisory-col">
+                    <h2 class="advisory-heading">What to Do</h2>
+                    <ul class="guidance-list">
+                      <li>Drink warm water, warm broth, or oral rehydration solution (ORS).</li>
+                      <li>Take adequate rest and monitor temperature every 6–8 hours.</li>
+                      <li>Eat light, warm, easily digestible meals.</li>
+                    </ul>
+                  </div>
+                  <div class="advisory-col advisory-col--alert">
+                    <h2 class="advisory-heading">What to Avoid &amp; Watch For</h2>
+                    <ul class="guidance-list">
+                      <li>Do not drink cold water, iced drinks, or chilled beverages.</li>
+                      <li>Avoid oily, fried, spicy, or heavy foods during fever.</li>
+                      <li>Seek urgent care if shortness of breath, chest pain, or fever &gt; 39.5 °C occurs.</li>
+                    </ul>
+                  </div>
+                </div>
+
+                <!-- Signature Move: Transparent Inference Rule Trace -->
+                <details class="rule-trace" open>
+                  <summary class="rule-trace-summary">
+                    <span class="rule-trace-title">
+                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polyline points="16 18 22 12 16 6"/>
+                        <polyline points="8 6 2 12 8 18"/>
+                      </svg>
+                      <span>Inference Rule Trace (Forward Chaining)</span>
+                    </span>
+                    <span class="rule-trace-hint mono">3 matched · 1 red-flag cleared</span>
+                  </summary>
+                  <div class="rule-trace-body">
+                    <table class="trace-table">
+                      <thead>
+                        <tr>
+                          <th scope="col">Rule ID</th>
+                          <th scope="col">Condition Antecedent</th>
+                          <th scope="col">Outcome</th>
+                          <th scope="col">Weight</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr>
+                          <td class="mono">RF-RESP-01</td>
+                          <td><code>dyspnea == false AND chest_pain == false</code></td>
+                          <td><span class="trace-status trace-status--pass">Cleared</span></td>
+                          <td class="mono">0.00</td>
+                        </tr>
+                        <tr>
+                          <td class="mono">RL-URI-04</td>
+                          <td><code>fever >= 38.0 AND dry_cough AND fatigue</code></td>
+                          <td><span class="trace-status trace-status--match">Fired</span></td>
+                          <td class="mono">0.84</td>
+                        </tr>
+                        <tr>
+                          <td class="mono">RL-DUR-02</td>
+                          <td><code>duration_days >= 3 AND fever == true</code></td>
+                          <td><span class="trace-status trace-status--caution">Escalate: Review</span></td>
+                          <td class="mono">+0.15</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </details>
+              </div>
+            </div>
+          </article>
+
+          <!-- Second Example: Red-Flag Escalation Preview -->
+          <article class="msg msg--expert" id="case-redflag" aria-label="Red-flag emergency rule example">
+            <div class="msg-avatar msg-avatar--expert" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/>
+                <path d="M12 9v4M12 17h.01"/>
+              </svg>
+            </div>
+            <div class="msg-body">
+              <div class="msg-meta">
+                <span class="msg-author">MediRule Red-Flag Demonstration</span>
+                <span class="msg-time mono">Rule RF-CARD-01</span>
+              </div>
+              <div class="advisory-panel advisory-panel--urgent">
+                <div class="triage-banner triage-banner--urgent">
+                  <div class="triage-status">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/>
+                      <path d="M12 9v4M12 17h.01"/>
+                    </svg>
+                    <span>Triage Level: Immediate Emergency Evaluation</span>
+                  </div>
+                  <span class="confidence-pill mono">Priority Override</span>
+                </div>
+                <div class="advisory-section">
+                  <p class="advisory-text">
+                    When high-risk red-flag symptoms (such as acute chest tightness with dyspnea) are selected, the inference engine halts differential scoring and immediately surfaces emergency escalation guidance.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Third Example: Routine Self-Care Preview -->
+          <article class="msg msg--expert" id="case-selfcare" aria-label="Routine self-care rule example">
+            <div class="msg-avatar msg-avatar--expert" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"/>
+                <path d="m9 12 2 2 4-4"/>
+              </svg>
+            </div>
+            <div class="msg-body">
+              <div class="msg-meta">
+                <span class="msg-author">MediRule Routine Self-Care Demonstration</span>
+                <span class="msg-time mono">Rule RL-NEUR-02</span>
+              </div>
+              <div class="advisory-panel">
+                <div class="triage-banner triage-banner--routine">
+                  <div class="triage-status">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"/>
+                      <path d="m9 12 2 2 4-4"/>
+                    </svg>
+                    <span>Triage Level: Self-Care &amp; Observation</span>
+                  </div>
+                  <span class="confidence-pill mono">Match Score: 0.78</span>
+                </div>
+                <div class="advisory-section">
+                  <p class="advisory-text">
+                    Mild bilateral tension headache without fever, visual aura, or neck stiffness maps to supportive hydration, rest, and symptom tracking.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </main>
+
+      <!-- Pinned Bottom Symptom Composer -->
+      <footer class="composer-wrap" id="symptom-composer">
+        <form class="composer" id="symptom-form" action="#" method="post" aria-label="Symptom intake form">
+          <div class="composer-quick-row" role="group" aria-label="Click a primary symptom to start doctor check">
+            <button type="button" class="symptom-trigger-btn" data-symptom="fever">Fever</button>
+            <button type="button" class="symptom-trigger-btn" data-symptom="cough">Dry Cough</button>
+            <button type="button" class="symptom-trigger-btn" data-symptom="headache">Headache</button>
+            <button type="button" class="symptom-trigger-btn" data-symptom="stomach_pain">Stomach Pain</button>
+            <button type="button" class="symptom-trigger-btn" data-symptom="sore_throat">Sore Throat</button>
+          </div>
+
+          <div class="composer-input-row">
+            <label for="symptom-notes" class="sr-only">Describe your symptoms, duration, and severity</label>
+            <textarea
+              id="symptom-notes"
+              name="symptom_notes"
+              rows="2"
+              placeholder="Click a symptom above (e.g. Fever) or describe your symptoms, duration, and severity..."
+            ></textarea>
+
+            <div class="composer-controls">
+              <div class="select-group">
+                <label for="severity-select" class="sr-only">Symptom severity</label>
+                <select id="severity-select" name="severity">
+                  <option value="mild">Mild</option>
+                  <option value="moderate" selected>Moderate</option>
+                  <option value="severe">Severe</option>
+                </select>
+              </div>
+              <button type="submit" class="btn-submit">
+                <span>Run Advisory</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 12h14M12 5l7 7-7 7"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </form>
+      </footer>
+    </div>
+  </div>
+  <script src="app.js" defer></script>
+</body>
+</html>
