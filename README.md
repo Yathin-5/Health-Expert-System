@@ -1,25 +1,2 @@
-<<<<<<< HEAD
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://ai.google.dev/static/site-assets/images/share-ais-513315318.png" />
-</div>
-
-# Run and deploy your AI Studio app
-
-This contains everything you need to run your app locally.
-
-View your app in AI Studio: https://ai.studio/apps/f7bfbeea-e815-4b96-bbd8-3056a2163970
-
-## Run Locally
-
-**Prerequisites:**  Node.js
-
-
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
-=======
-# Symptom-Based-Health-Advisory-Expert-System
-this expert system assists you
->>>>>>> 64fdbbdcfabe1fba6372a1b15e85c44444c7fa4f
+# Health-Expert-System
+this a Sysmptom based Health advisory expert system
